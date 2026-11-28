@@ -1,48 +1,77 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f3f0e8"><title>Autonomous Forklift — Jimin Woo</title><meta name="description" content="A capstone project connecting perception, navigation, and a physical lifting mechanism."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../css/site.css"><link rel="stylesheet" href="../../css/project.css"></head>
-<body class="project-page" data-project="forklift"><a class="skip-link" href="#project-content">Skip to project</a><div class="reading-progress" aria-hidden="true"></div><header class="site-header"><a class="wordmark" href="../../index.html"><span class="wordmark-dot" aria-hidden="true"></span>JIMIN WOO</a><nav class="project-nav" aria-label="Primary"><a href="../../index.html#work">Work</a><a href="../../index.html#about">About</a><a href="mailto:rain.woo@mail.utoronto.ca">Say hello ↗</a></nav></header>
-<main class="section-shell"><a class="project-home-link" href="../../index.html#work">← All projects</a><header class="project-hero"><div><p class="project-category">Robotics &amp; integration</p><h1>Autonomous Forklift</h1><p class="project-deck">A capstone project connecting perception, navigation, and a physical lifting mechanism.</p><div class="project-tags"><span>ROS2</span><span>Python</span><span>Raspberry Pi</span><span>Embedded control</span><span>RGB-D sensing</span></div></div><aside class="project-note" aria-label="Project snapshot"><span class="note-label">Inside this project</span><span class="note-star" aria-hidden="true">✳</span><p class="note-number">03 / 07</p><ul><li>ROS2 integration</li><li>Perception + navigation</li><li>Hardware bring-up</li></ul><p class="project-status">In progress · planning and bring-up</p></aside></header>
-<figure class="project-cover"><img src="../../asset/forklift/forklift_sim.png" alt="Autonomous Forklift project preview"><figcaption>Autonomous Forklift · Simulation preview from the existing portfolio · Select image to enlarge</figcaption></figure>
-<div class="project-layout"><aside class="project-toc"><p>ON THIS PAGE</p><div><a href="#section-1"><span>01</span>A robot that retrieves, not just navigates</a><a href="#section-2"><span>02</span>The proposed system</a><a href="#section-3"><span>03</span>Bringing it up in stages</a><a href="#section-4"><span>04</span>A deliberately constrained first demo</a><a href="#section-5"><span>05</span>Why this project interests me</a></div></aside><article class="project-content" id="project-content"><section class="project-section" id="section-1"><span class="section-index" aria-hidden="true">01</span><h2>A robot that retrieves, not just navigates</h2><p>Our four-person capstone team is designing a mobile robot for a warehouse-like environment. The goal is to navigate a limited area, associate known objects with locations, and retrieve a requested object using a forklift-style lifting mechanism.</p>
-<p>The project is in initial planning and bring-up. The current repository contains the proposal, architecture notes, hardware documentation, and development workflow. It does not yet establish a completed autonomous retrieval system.</p>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4f4f4"><title>Warehouse Inspection Robot — Jimin Woo</title><meta name="description" content="A mobile robot that checks warehouse shelf inventory by raising a camera to each bin, reading shelf labels, counting items, and comparing them with expected stock."><script>try{const t=localStorage.getItem('portfolio-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script><link rel="stylesheet" href="../../css/notes.css"><link rel="stylesheet" href="../../css/project.css"><script src="../../js/theme.js" defer></script></head>
+<body class="project-page"><a class="skip-link" href="#project-content">Skip to project</a><div class="notes-window">
+<header class="toolbar">
+      <div class="window-controls" aria-hidden="true"><i></i><i></i><i></i></div>
+      <a class="window-title" href="../../index.html#overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Jimin Woo</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch color theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z"/></svg></button>
+    </header>
+<aside class="sidebar">
+      <p class="sidebar-label">Portfolio</p>
+      <nav class="note-nav" aria-label="Portfolio notes">
+        <a href="../../index.html#overview" data-note="overview">Overview</a>
+        <a href="../../index.html#experience" data-note="experience">Experience</a>
+        <a href="../../index.html#projects" data-note="projects" aria-current="page">Projects</a>
+        <a href="../../index.html#about" data-note="about">About</a>
+      </nav>
+      <nav class="external-links" aria-label="Elsewhere"><a href="https://github.com/RainWoo1" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/rainjiminwoo/" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a><a href="mailto:rain.woo@mail.utoronto.ca">Email <span aria-hidden="true">↗</span></a></nav>
+    </aside>
+<main class="note-pane"><div class="note-scroll"><div class="note-content">
+<p class="filename"><a href="../../index.html#projects">projects</a><span aria-hidden="true"> / </span>forklift.md</p>
+<header class="project-hero"><p class="project-category">Robotics &amp; embedded systems</p><h1>Warehouse Inspection Robot</h1><p class="project-deck">A mobile robot that checks warehouse shelf inventory by raising a camera to each bin, reading shelf labels, counting items, and comparing them with expected stock.</p><p class="project-contribution">I built the Raspberry Pi drivers and sensor interfaces, integrated live sensor data, and developed navigation and obstacle rerouting in Webots.</p><p class="project-tech">C / C++ · Python · Webots · Raspberry Pi · ESP32 · LiDAR / AprilTags</p><p class="project-status">Capstone project</p></header>
+<figure class="project-cover robot-demo">
+  <video controls playsinline preload="metadata" poster="../../asset/forklift/mast-poster.jpg" aria-label="Physical robot demonstrating telescoping camera mast movement">
+    <source src="../../asset/forklift/telescoping_camera.mp4" type="video/mp4">
+    <a href="../../asset/forklift/telescoping_camera.mp4">Watch the camera mast demonstration</a>
+  </video>
+  <figcaption>Physical prototype · Telescoping camera mast in motion.</figcaption>
+</figure>
+
+<details class="project-toc"><summary>On this page</summary><nav aria-label="Article sections"><a href="#section-1">What the robot does</a><a href="#section-2">My work</a><a href="#section-3">Raspberry Pi and sensor interfaces</a><a href="#section-4">Navigation around shelves</a><a href="#section-5">Reaching different shelf heights</a><a href="#section-6">System architecture</a></nav></details>
+<article class="project-content" id="project-content" tabindex="-1"><section class="project-section" id="section-1"><h2>What the robot does</h2><p>Warehouse inventory checks mean visiting shelf after shelf and comparing what is physically in each bin with what the inventory system expects. This robot is designed to perform that inspection along a known aisle, including bins at different heights.</p>
+<p>A telescoping camera mast brings the camera to the shelf being inspected. AprilTags provide shelf identification and alignment references; the inspection software is designed to read labels and count items. The resulting observations are compared with inventory records so discrepancies can be reported in an operator dashboard.</p>
+<p>The core task is shelf inspection. Pallet retrieval is an optional extension of the same platform.</p>
 </section>
-<section class="project-section" id="section-2"><span class="section-index" aria-hidden="true">02</span><h2>The proposed system</h2><p>The platform separates higher-level perception and planning from low-level motor and actuator control. ROS2 connects the software components, with laptop-based computation and an embedded controller. The proposal also includes a Raspberry Pi, wheel encoders, an IMU, and an RGB-D camera.</p>
-<div class="table-scroll"><table>
-<thead>
-<tr>
-<th>Layer</th>
-<th>Planned responsibility</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>RGB-D perception</td>
-<td>Observe depth and identify known objects</td>
-</tr>
-<tr>
-<td>Mapping and localization</td>
-<td>Relate observations to locations</td>
-</tr>
-<tr>
-<td>Navigation</td>
-<td>Move the base toward the target</td>
-</tr>
-<tr>
-<td>Manipulation control</td>
-<td>Align and operate the lift</td>
-</tr>
-<tr>
-<td>Embedded controller</td>
-<td>Drive motors and actuators</td>
-</tr>
-</tbody></table></div>
-<p>These are design responsibilities, not a list of subsystems already validated on hardware.</p>
+<section class="project-section" id="section-2"><h2>My work</h2><p>I worked on the software connecting the Raspberry Pi to the robot's devices, and on the navigation needed to move through the shelf environment.</p>
+<ul>
+<li><strong>Raspberry Pi drivers:</strong> wrote the device drivers and interfaces used to communicate with the robot's sensors and control hardware.</li>
+<li><strong>Sensor integration:</strong> connected LiDAR, IMU, and camera inputs to the onboard software, including live LiDAR scans from the physical robot.</li>
+<li><strong>Navigation:</strong> developed the Webots navigation prototype and obstacle-rerouting behavior in a warehouse-style shelf environment.</li>
+</ul>
+<p>These components connect the robot's sensing and actuation to the software that coordinates its movement and inspection tasks.</p>
 </section>
-<section class="project-section" id="section-3"><span class="section-index" aria-hidden="true">03</span><h2>Bringing it up in stages</h2><p>The proposal starts with hardware operation independent of AI: stream the camera and remotely control the wheels and lift. The next stage connects perception while the robot is teleoperated and creates a physical environment matching the simulation.</p>
-<p>Navigation and retrieval come after that foundation. Separating these stages gives us ways to inspect individual failures before asking the full system to act autonomously.</p>
+<section class="project-section" id="section-3"><h2>Raspberry Pi and sensor interfaces</h2><p>The Raspberry Pi sits between the sensors, embedded controllers, and higher-level robot software. I wrote the drivers and interfaces that make those devices accessible from the Pi, so the rest of the software can consume sensor readings and communicate with the hardware.</p>
+<p>The sensor inputs serve different purposes: LiDAR observes surrounding geometry, the IMU provides motion and orientation measurements, and the cameras support shelf identification and inspection. Live LiDAR scans have been brought up on the physical robot, alongside camera feeds and AprilTag detection in the dashboard.</p>
+<p>Mast commands pass from the Pi to an ESP32 over USB serial. The ESP32 drives the lead-screw motor and reads the bottom limit switch used for homing. Chassis commands use a separate interface to the drive motor controller.</p>
 </section>
-<section class="project-section" id="section-4"><span class="section-index" aria-hidden="true">04</span><h2>A deliberately constrained first demo</h2><p>The initial environment is small and structured, with known box-like objects. That keeps the first demonstration focused on integration instead of requiring general object handling or an arbitrary warehouse layout.</p>
-<p>Simulation is planned for early perception and navigation development. Physical pickup still needs its own validation: finding the correct object does not by itself establish that the robot can approach, lift, and transport it reliably.</p>
+<section class="project-section" id="section-4"><h2>Navigation around shelves</h2><p>I developed navigation and obstacle rerouting in Webots, using a structured aisle with shelves and obstacles. This lets me test how the robot moves through the environment and changes its route when its path is obstructed.</p>
+<figure class="robot-demo">
+<video controls playsinline preload="metadata" poster="../../asset/forklift/navigation-poster.jpg" aria-label="Webots simulation of obstacle avoidance and rerouting at eight times speed">
+<source src="../../asset/forklift/obstacle_avoidance_rerouting_8x.mp4" type="video/mp4">
+<a href="../../asset/forklift/obstacle_avoidance_rerouting_8x.mp4">Watch the obstacle rerouting demonstration</a>
+</video>
+<figcaption>My navigation prototype in Webots · Obstacle avoidance and rerouting, shown at 8× speed.</figcaption>
+</figure>
+
+<p>The shelf layout is predefined, and AprilTags provide location and alignment references. The robot can therefore focus on reaching and inspecting known shelves without first mapping an unknown warehouse.</p>
+<p>The navigation video shows simulation behavior. Physical sensor bring-up and mast operation are demonstrated on the assembled robot; chassis navigation and the complete inspection cycle are still being integrated.</p>
 </section>
-<section class="project-section" id="section-5"><span class="section-index" aria-hidden="true">05</span><h2>Why this project interests me</h2><p>It crosses the boundary between software and a mechanism that has to move. A good perception result is only one step; the timing, coordinate frames, controller behavior, and physical alignment all have to agree. That is the systems problem I want to work through as the capstone develops.</p>
-</section></article></div>
-<nav class="project-end" aria-label="More projects"><a href="../memallocator/"><small>← PREVIOUS PROJECT</small><strong>Dynamic Memory Allocator</strong></a><a href="../medipath/"><small>NEXT PROJECT →</small><strong>MediPath</strong></a></nav><footer class="project-footer"><span>Jimin Woo · Computer Engineering</span><a href="../../index.html#work">Back to work ↑</a><a href="mailto:rain.woo@mail.utoronto.ca">Get in touch ↗</a></footer></main><dialog class="image-dialog" aria-label="Enlarged project image"><button type="button">Close ×</button><img alt=""></dialog><script src="../../js/project-page.js" defer></script></body></html>
+<section class="project-section" id="section-5"><h2>Reaching different shelf heights</h2><p>The camera mast gives one mobile base access to multiple shelf levels. A motor-driven lead screw raises and lowers the camera, and the bottom limit switch establishes a repeatable home position.</p>
+<p>The video at the top shows the physical prototype's mast moving. The assembled robot combines the mobile base, onboard electronics, sensors, and telescoping mechanism; the Pi software provides the connection between these devices and the inspection workflow.</p>
+</section>
+<section class="project-section" id="section-6"><h2>System architecture</h2><p>The hardware separates onboard computing, sensing, mast control, and chassis control. This keeps the device interfaces distinct while allowing higher-level software to coordinate them.</p>
+<figure>
+<img src="../../asset/forklift/hardware%20diagram.png" alt="Hardware architecture showing the power system, Raspberry Pi, sensors, chassis controller, and ESP32 camera mast" loading="lazy">
+<figcaption>Hardware architecture · Raspberry Pi, sensor connections, embedded controllers, and power distribution.</figcaption>
+</figure>
+
+<p>The software follows the same separation. Device interfaces feed navigation and inspection; mission control coordinates the task and connects inspection results with the inventory database and operator interface.</p>
+<figure>
+<img src="../../asset/forklift/software%20diagram.png" alt="Software architecture separating mission control, navigation and safety, inspection, sensor interfaces, mast control, and chassis control" loading="lazy">
+<figcaption>Software architecture · From device drivers to navigation, shelf inspection, and inventory comparison. Diagram colors reflect the prototype's integration snapshot.</figcaption>
+</figure>
+
+</section></article>
+<nav class="project-end" aria-label="More projects"><a href="../memallocator/"><small>Previous project</small><span>Dynamic Memory Allocator</span></a><a href="../medipath/"><small>Next project</small><span>MediPath</span></a></nav>
+<footer class="project-footer"><a href="../../index.html#projects">All projects</a><a href="mailto:rain.woo@mail.utoronto.ca">Get in touch</a></footer>
+</div></div></main></div><dialog class="image-dialog" aria-label="Enlarged project image"><button type="button">Close</button><img alt=""></dialog><script src="../../js/project-page.js" defer></script></body></html>

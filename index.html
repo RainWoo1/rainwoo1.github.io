@@ -1,516 +1,74 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f3f0e8" />
-    <title>Jimin Woo — Computer Engineer</title>
-    <meta
-      name="description"
-      content="Jimin Woo is a Computer Engineering student at the University of Toronto interested in robotics infrastructure, systems, and visual computing."
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Inter:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="./css/site.css" />
-  </head>
-
-  <body>
-    <div class="page-noise" aria-hidden="true"></div>
-
-    <header class="site-header">
-      <a class="wordmark" href="#top" aria-label="Back to top">
-        <span class="wordmark-dot"></span>
-        <span>JIMIN WOO</span>
-      </a>
-
-      <nav class="site-nav" aria-label="Primary navigation">
-        <a href="#work">Work</a>
-        <a href="#notes">Notes</a>
-        <a href="#about">About</a>
-        <a href="https://github.com/RainWoo1" target="_blank" rel="noreferrer"
-          >GitHub ↗</a
-        >
-      </nav>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f4f4">
+  <title>Jimin Woo — ML Systems & Robotics</title>
+  <meta name="description" content="Jimin Woo, Computer Engineering at the University of Toronto. Work in machine learning systems, computer vision, robotics, and backend infrastructure.">
+  <script>try{const t=localStorage.getItem('portfolio-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
+  <link rel="stylesheet" href="./css/notes.css">
+  <script src="./js/theme.js" defer></script>
+  <script src="./js/notes.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#note-content">Skip to content</a>
+  <div class="notes-window">
+    <header class="toolbar">
+      <div class="window-controls" aria-hidden="true"><i></i><i></i><i></i></div>
+      <a class="window-title" href="#overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Jimin Woo</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch color theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z"/></svg></button>
     </header>
-
-    <main id="top">
-      <section class="hero section-shell">
-        <div class="hero-copy">
-          <p class="eyebrow">COMPUTER ENGINEERING · TORONTO</p>
-          <h1>
-            I like software that has to
-            <span class="scribble-wrap"
-              >keep up.<span class="scribble" aria-hidden="true"></span
-            ></span>
-          </h1>
-          <p class="hero-intro">
-            I’m Jimin, a Computer Engineering student at the University of
-            Toronto. I’m mostly interested in robotics infrastructure, systems,
-            and software that sits close to the machine.
-          </p>
-          <p class="lately-line">
-            <span>lately</span> robotics infrastructure · system performance ·
-            robot manipulation
-          </p>
-
-          <div class="hero-links">
-            <a class="text-link" href="#work"
-              >See what I’ve built <span>↓</span></a
-            >
-            <a class="text-link muted" href="mailto:rain.woo@mail.utoronto.ca"
-              >rain.woo@mail.utoronto.ca</a
-            >
-          </div>
-        </div>
-
-        <div
-          class="signal-card thinking-card"
-          id="signalCard"
-          aria-label="Interactive diagram of how I tend to approach systems"
-        >
-          <div class="signal-card-topline">
-            <span>HOW I TEND TO WORK</span>
-            <span class="signal-status"><i></i> still iterating</span>
-          </div>
-
-          <svg
-            class="pipeline thinking-pipeline"
-            viewBox="0 0 620 430"
-            role="img"
-            aria-labelledby="pipelineTitle pipelineDesc"
-          >
-            <title id="pipelineTitle">How I tend to approach systems</title>
-            <desc id="pipelineDesc">
-              Understand, measure, move, and verify.
-            </desc>
-            <defs>
-              <filter
-                id="softGlow"
-                x="-50%"
-                y="-50%"
-                width="200%"
-                height="200%"
-              >
-                <feGaussianBlur stdDeviation="5" result="coloredBlur" />
-                <feMerge>
-                  <feMergeNode in="coloredBlur" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
-            </defs>
-
-            <g class="pipeline-grid" aria-hidden="true">
-              <path d="M0 86H620M0 172H620M0 258H620M0 344H620" />
-              <path d="M103 0V430M206 0V430M309 0V430M412 0V430M515 0V430" />
-            </g>
-
-            <path
-              class="thinking-line"
-              d="M86 218 C165 140, 215 140, 282 218 S410 294, 534 218"
-            />
-            <circle class="thinking-packet" r="6" />
-
-            <g
-              class="pipeline-node thought-node"
-              data-stage="understand"
-              transform="translate(86 218)"
-              tabindex="0"
-            >
-              <circle r="43" />
-              <text class="node-number" y="-7">01</text>
-              <text y="11">UNDERSTAND</text>
-              <text class="node-sub" y="30">what is it doing?</text>
-            </g>
-            <g
-              class="pipeline-node thought-node"
-              data-stage="measure"
-              transform="translate(236 151)"
-              tabindex="0"
-            >
-              <circle r="43" />
-              <text class="node-number" y="-7">02</text>
-              <text y="11">MEASURE</text>
-              <text class="node-sub" y="30">where is the cost?</text>
-            </g>
-            <g
-              class="pipeline-node thought-node"
-              data-stage="move"
-              transform="translate(386 285)"
-              tabindex="0"
-            >
-              <circle r="43" />
-              <text class="node-number" y="-7">03</text>
-              <text y="11">MOVE</text>
-              <text class="node-sub" y="30">which layer owns it?</text>
-            </g>
-            <g
-              class="pipeline-node thought-node"
-              data-stage="verify"
-              transform="translate(534 218)"
-              tabindex="0"
-            >
-              <circle r="43" />
-              <text class="node-number" y="-7">04</text>
-              <text y="11">VERIFY</text>
-              <text class="node-sub" y="30">did it help?</text>
-            </g>
-
-            <g class="tiny-doodle" aria-hidden="true">
-              <path d="M44 73c16-17 36-18 53-4" />
-              <path d="M502 74c15-10 32-10 48 1" />
-              <circle cx="50" cy="337" r="3" />
-              <circle cx="62" cy="344" r="3" />
-              <path d="M46 354c7 7 14 7 21 0" />
-            </g>
-          </svg>
-
-          <div class="signal-readout" aria-live="polite">
-            <span id="stageIndex">01</span>
-            <p id="stageCopy">
-              I usually start by trying to understand what the system is
-              actually doing.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section class="ticker" aria-label="Areas of interest">
-        <div class="ticker-track">
-          <span>ROBOTICS INFRASTRUCTURE</span><b>↗</b> <span>SYSTEMS</span
-          ><b>↗</b> <span>VISUAL COMPUTING</span><b>↗</b>
-          <span>PERFORMANCE</span><b>↗</b> <span>ROBOTICS INFRASTRUCTURE</span
-          ><b>↗</b> <span>SYSTEMS</span><b>↗</b> <span>VISUAL COMPUTING</span
-          ><b>↗</b> <span>PERFORMANCE</span><b>↗</b>
-        </div>
-      </section>
-
-      <section id="work" class="work section-shell">
-        <div class="section-heading">
-          <p class="eyebrow">SELECTED WORK</p>
-          <h2>A few things I’ve spent too much time thinking about.</h2>
-        </div>
-
-        <a class="feature-project autoronto" href="./projects/autoronto/">
-          <div class="project-copy">
-            <div class="project-number">01</div>
-            <div>
-              <p class="project-kicker">AUTONOMOUS VEHICLE SOFTWARE</p>
-              <h3>aUToronto</h3>
-              <p>
-                Tools for visualizing vehicle state, planned paths, maps, and
-                other live robotics data on the car. A lot of the interesting
-                work ended up being about where computation should happen and
-                how much data the interface actually needs.
-              </p>
-              <div class="project-tags">
-                <span>C++</span><span>ROS</span><span>JavaScript</span
-                ><span>Foxglove</span>
+    <aside class="sidebar">
+      <p class="sidebar-label">Portfolio</p>
+      <nav class="note-nav" aria-label="Portfolio notes">
+        <a href="#overview" data-note="overview" aria-current="page">Overview</a>
+        <a href="#experience" data-note="experience">Experience</a>
+        <a href="#projects" data-note="projects">Projects</a>
+        <a href="#about" data-note="about">About</a>
+      </nav>
+      <nav class="external-links" aria-label="Elsewhere"><a href="https://github.com/RainWoo1" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/rainjiminwoo/" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a><a href="mailto:rain.woo@mail.utoronto.ca">Email <span aria-hidden="true">↗</span></a></nav>
+    </aside>
+    <main class="note-pane" id="top">
+      <div class="note-scroll" id="note-scroll">
+        <div class="note-content" id="note-content" tabindex="-1">
+          <section data-page="overview">
+            <p class="filename">overview.txt</p>
+            <h1>Jimin Woo</h1>
+            <p class="subtitle">Computer Engineering · University of Toronto</p>
+            <div class="overview-intro">
+              <div class="overview-copy">
+                <p class="intro">Interested in machine learning systems, computer vision, and robotics.</p>
+                <dl class="now-list"><div><dt>Currently</dt><dd>aUToronto — Deep Learning Acceleration</dd><dd>TRAILab — Robotics Research</dd></div><div><dt>Previously</dt><dd>Genesys — Software Engineering</dd></div></dl>
               </div>
+              <div class="profile-photo"><img src="./asset/profile_photo_final.jpeg" alt="Jimin Woo smiling" width="7728" height="5152" decoding="async" fetchpriority="high"></div>
             </div>
-          </div>
-
-          <div class="project-visual road-visual" aria-hidden="true">
-            <svg viewBox="0 0 720 440">
-              <path
-                class="road-grid"
-                d="M0 80H720M0 160H720M0 240H720M0 320H720M120 0V440M240 0V440M360 0V440M480 0V440M600 0V440"
-              />
-              <path
-                class="road-edge"
-                d="M20 360 C160 260, 220 300, 300 212 S490 170, 700 40"
-              />
-              <path
-                class="road-edge"
-                d="M45 400 C180 300, 250 346, 334 252 S516 218, 720 92"
-              />
-              <path
-                class="planned-path"
-                d="M35 380 C170 283, 235 324, 318 232 S505 194, 710 66"
-              />
-              <g class="car-marker">
-                <rect x="-14" y="-22" width="28" height="44" rx="8" />
-                <path d="M0 -31L7 -20H-7Z" />
-              </g>
-              <g class="object-boxes">
-                <rect x="420" y="112" width="54" height="35" rx="4" />
-                <rect x="565" y="216" width="42" height="42" rx="4" />
-              </g>
-            </svg>
-            <div class="visual-caption">
-              <span>route / live state</span><span>open project ↗</span>
+            <div class="selected-work"><h2 class="selected-heading">Selected projects</h2><div class="project-links"><a href="./projects/autoronto/"><span>Perception & vehicle software</span><span aria-hidden="true">↗</span></a><a href="./projects/memallocator/"><span>Memory allocator</span><span aria-hidden="true">↗</span></a><a href="./projects/forklift/"><span>Warehouse inspection robot</span><span aria-hidden="true">↗</span></a></div><p class="caption">Open a project to read the full write-up.</p></div>
+          </section>
+          <section data-page="experience" hidden>
+            <p class="filename">experience.txt</p><h1>Experience</h1><p class="subtitle">Machine learning, robotics, and backend systems.</p>
+            <article class="entry"><div class="entry-heading"><h2>aUToronto</h2><span>2024 — present</span></div><p class="role">Deep Learning Acceleration Lead · Previously HMI Lead</p><p>TensorRT deployment for 2D and 3D perception, multi-camera batching, and traffic light classification. Previously led the vehicle interface and C++ telemetry backend for live robotics data.</p><p>Contributed to the team's 1st place overall at the SAE AutoDrive Challenge.</p><a class="inline-link" href="./projects/autoronto/">Vehicle software write-up</a></article>
+            <article class="entry"><div class="entry-heading"><h2>TRAILab, UTIAS</h2><span>2026 — present</span></div><p class="role">Undergraduate Robotics Researcher</p><p>Video-to-simulation workflows using 3D reconstruction and NVIDIA Isaac Sim, with a focus on environments for robot manipulation and policy evaluation.</p></article>
+            <article class="entry"><div class="entry-heading"><h2>Genesys</h2><span>2025 — 2026</span></div><p class="role">Software Engineering Intern</p><p>Backend infrastructure for cloud recording services: AWS ALB integration, bulk workload rate limiting, and asynchronous S3 processing.</p></article>
+          </section>
+          <section data-page="projects" hidden>
+            <p class="filename">projects.txt</p><h1>Projects</h1><p class="subtitle">Selected work and experiments.</p>
+            <div class="project-index">
+              <a href="./projects/autoronto/"><div><h2>Perception & vehicle software</h2><p>aUToronto · Inference deployment and live vehicle visualization.</p><small>C++ · ROS2 · TensorRT · React / Three.js</small></div><span aria-hidden="true">↗</span></a>
+              <a href="./projects/memallocator/"><div><h2>Memory allocator</h2><p>Free lists, splitting, coalescing, and allocation policies.</p><small>C · Memory management · Trace benchmarks</small></div><span aria-hidden="true">↗</span></a>
+              <a href="./projects/forklift/"><div><h2>Warehouse inspection robot</h2><p>A mobile robot for shelf inventory checks. I built Pi drivers, sensor interfaces, and Webots navigation.</p><small>Webots · Raspberry Pi · ESP32 · In progress</small></div><span aria-hidden="true">↗</span></a>
+              <a href="./projects/medipath/"><div><h2>MediPath</h2><p>Interactive mapping, hospital search, and route planning.</p><small>C++ · GTK / EZGL · Pathfinding</small></div><span aria-hidden="true">↗</span></a>
+              <a href="./projects/stock/"><div><h2>LSTM portfolio curation</h2><p>Sequence models for exploring stock ranking from financial fundamentals.</p><small>Python · Deep learning · Time series</small></div><span aria-hidden="true">↗</span></a>
+              <a href="./projects/calorie-planner/"><div><h2>Daily calorie planner</h2><p>A voice-based meal logging prototype.</p><small>React Native · Flask · NLP</small></div><span aria-hidden="true">↗</span></a>
+              <a href="./projects/career-canvas/"><div><h2>Career Canvas</h2><p>A web project for organizing career exploration and planning.</p><small>Product · Web</small></div><span aria-hidden="true">↗</span></a>
             </div>
-          </div>
-        </a>
-
-        <div class="project-pair">
-          <a
-            class="project-card allocator-card"
-            href="./projects/memallocator/"
-          >
-            <div class="project-number">02</div>
-            <p class="project-kicker">SYSTEMS EXPERIMENT</p>
-            <h3>Dynamic Memory Allocator</h3>
-            <p>
-              I built a small allocator to get past the abstraction of
-              <code>malloc()</code> and experiment with free lists, splitting,
-              coalescing, and allocation policies myself.
-            </p>
-
-            <div class="heap-demo" aria-hidden="true">
-              <div class="heap-labels"><span>heap</span><span>hover</span></div>
-              <div class="heap-row">
-                <i class="block used wide"></i><i class="block free"></i
-                ><i class="block used"></i><i class="block free wide"></i
-                ><i class="block used small"></i>
-              </div>
-              <div class="heap-row offset">
-                <i class="block free small"></i><i class="block used"></i
-                ><i class="block used wide"></i><i class="block free"></i
-                ><i class="block used"></i><i class="block free small"></i>
-              </div>
-            </div>
-
-            <div class="project-tags">
-              <span>C</span><span>Free lists</span><span>Trace benchmarks</span>
-            </div>
-          </a>
-
-          <a class="project-card forklift-card" href="./projects/forklift/">
-            <div class="project-number">03</div>
-            <p class="project-kicker">ROBOTICS</p>
-            <h3>Autonomous Forklift</h3>
-            <p>
-              An in-progress capstone connecting perception, navigation, and a
-              forklift-style lifting mechanism. We’re starting with hardware
-              bring-up and a constrained warehouse demo.
-            </p>
-
-            <div class="forklift-demo" aria-hidden="true">
-              <div class="warehouse-grid"></div>
-              <div class="shelf shelf-a"></div>
-              <div class="shelf shelf-b"></div>
-              <div class="forklift-body"><i></i></div>
-              <svg viewBox="0 0 500 220">
-                <path d="M70 172 C130 105, 210 120, 252 78 S390 42, 455 72" />
-              </svg>
-            </div>
-
-            <div class="project-tags">
-              <span>ROS2</span><span>Capstone</span><span>In progress</span>
-            </div>
-          </a>
+          </section>
+          <section data-page="about" hidden><p class="filename">about.txt</p><h1>About</h1><p class="subtitle">Toronto, Canada</p><div class="about-layout"><div class="about-copy"><div class="prose"><p>I'm Jimin, a Computer Engineering student at the University of Toronto, graduating in May 2027.</p><p>My interests are in machine learning infrastructure, computer vision, and robotics. I've worked on inference deployment, simulation environments, and distributed backend systems.</p><p>Before engineering, I studied art and design. I still draw, and I tend to work things out visually.</p><p>Outside of work: hiking, boxing, golf, and classical concerts.</p></div><a class="inline-link" href="#contact">Get in touch</a></div><div class="profile-photo"><img src="./asset/profile_photo_final.jpeg" alt="Jimin Woo smiling" width="7728" height="5152" decoding="async" loading="lazy"></div></div></section>
+          <section data-page="contact" hidden><p class="filename">contact.txt</p><h1>Contact</h1><p class="subtitle">Find me here.</p><div class="contact-list"><a href="mailto:rain.woo@mail.utoronto.ca">rain.woo@mail.utoronto.ca</a><a href="https://github.com/RainWoo1" target="_blank" rel="noreferrer">GitHub</a><a href="https://www.linkedin.com/in/rainjiminwoo/" target="_blank" rel="noreferrer">LinkedIn</a></div></section>
         </div>
-
-        <div class="more-work">
-          <div class="mini-section-title">
-            <p class="eyebrow">OTHER THINGS</p>
-            <p>Smaller projects, different rabbit holes.</p>
-          </div>
-          <div class="mini-project-grid">
-            <a class="mini-project medipath-mini" href="./projects/medipath/">
-              <div class="mini-visual scan-visual" aria-hidden="true">
-                <svg class="mini-route" viewBox="0 0 220 120">
-                  <path
-                    class="mini-roads"
-                    d="M0 30H220M0 90H220M45 0V120M165 0V120"
-                  />
-                  <path class="mini-trip" d="M45 92V30H165" />
-                  <circle cx="45" cy="92" r="7" />
-                  <rect x="152" y="17" width="26" height="26" rx="7" />
-                  <path class="hospital-cross" d="M165 22V38M157 30H173" />
-                </svg>
-                <div class="scan-spark">✦</div>
-              </div>
-              <div class="mini-copy">
-                <span class="mini-index">04</span>
-                <h4>MediPath</h4>
-                <p>
-                  A C++ map for hospital search, route planning, and traffic
-                  overlays.
-                </p>
-                <small>C++ · maps · pathfinding</small>
-              </div>
-              <b class="mini-arrow">↗</b>
-            </a>
-
-            <a class="mini-project stock-mini" href="./projects/stock/">
-              <div class="mini-visual chart-visual" aria-hidden="true">
-                <svg viewBox="0 0 220 120">
-                  <path
-                    class="chart-grid-line"
-                    d="M0 30H220M0 60H220M0 90H220"
-                  />
-                  <path
-                    class="chart-path"
-                    d="M5 98 C30 91,43 48,65 62 S96 84,116 45 S151 28,170 50 S195 37,216 20"
-                  />
-                  <circle cx="216" cy="20" r="5" />
-                </svg>
-                <span class="chart-note">sequence</span>
-              </div>
-              <div class="mini-copy">
-                <span class="mini-index">05</span>
-                <h4>LSTM Portfolio Curation</h4>
-                <p>
-                  A sequence-model project for exploring medium-term stock
-                  ranking.
-                </p>
-                <small>deep learning · time series</small>
-              </div>
-              <b class="mini-arrow">↗</b>
-            </a>
-
-            <a
-              class="mini-project canvas-mini"
-              href="./projects/career-canvas/"
-            >
-              <div class="mini-visual sticky-visual" aria-hidden="true">
-                <span class="sticky s1">build</span
-                ><span class="sticky s2">learn</span
-                ><span class="sticky s3">apply</span> <i class="pin p1"></i
-                ><i class="pin p2"></i>
-              </div>
-              <div class="mini-copy">
-                <span class="mini-index">06</span>
-                <h4>Career Canvas</h4>
-                <p>
-                  A product experiment for making career planning feel less like
-                  a spreadsheet.
-                </p>
-                <small>product · web</small>
-              </div>
-              <b class="mini-arrow">↗</b>
-            </a>
-
-            <a
-              class="mini-project calorie-mini"
-              href="./projects/calorie-planner/"
-            >
-              <div class="mini-visual plate-visual" aria-hidden="true">
-                <div class="plate"><span>½</span><i>¼</i><b>¼</b></div>
-                <em>+</em>
-              </div>
-              <div class="mini-copy">
-                <span class="mini-index">07</span>
-                <h4>Daily Calorie Planner</h4>
-                <p>
-                  A voice-based meal-logging prototype with food recognition and
-                  calorie lookup.
-                </p>
-                <small>React Native · Flask · NLP</small>
-              </div>
-              <b class="mini-arrow">↗</b>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section id="notes" class="notes section-shell">
-        <div class="section-heading compact">
-          <p class="eyebrow">RABBIT HOLES</p>
-          <h2>Things I kept wondering about.</h2>
-        </div>
-
-        <div class="question-list">
-          <a href="./projects/memallocator/" class="question-row">
-            <span class="question-index">A</span>
-            <span class="question"
-              >What is <code>malloc()</code> actually doing for me?</span
-            >
-            <span class="question-context">memory allocator</span>
-            <span class="question-arrow">↗</span>
-          </a>
-          <a href="./projects/autoronto/" class="question-row">
-            <span class="question-index">B</span>
-            <span class="question"
-              >How much robotics data should a browser really be
-              processing?</span
-            >
-            <span class="question-context">aUToronto</span>
-            <span class="question-arrow">↗</span>
-          </a>
-          <a href="./projects/autoronto/" class="question-row">
-            <span class="question-index">C</span>
-            <span class="question"
-              >Where should transforms happen when every millisecond
-              matters?</span
-            >
-            <span class="question-context">visualization stack</span>
-            <span class="question-arrow">↗</span>
-          </a>
-          <a href="./projects/forklift/" class="question-row">
-            <span class="question-index">D</span>
-            <span class="question"
-              >What changes when software has to move something in the real
-              world?</span
-            >
-            <span class="question-context">robotics</span>
-            <span class="question-arrow">↗</span>
-          </a>
-        </div>
-      </section>
-
-      <section id="about" class="about section-shell">
-        <div class="about-photo-wrap">
-          <img
-            src="./asset/profile_photo_cropped.JPG"
-            alt="Jimin Woo"
-            class="about-photo"
-          />
-          <span class="photo-note">yes, I also leave the terminal</span>
-        </div>
-
-        <div class="about-copy">
-          <p class="eyebrow">ABOUT</p>
-          <h2>I started in art. I ended up in engineering.</h2>
-          <p>
-            Before studying Computer Engineering, I studied design at Yewon
-            School. I still think visually: diagrams, interfaces, and the shape
-            of a system are usually how I start making sense of something
-            complicated.
-          </p>
-          <p>
-            These days I spend most of my time around robotics software and
-            systems. I like problems where the abstraction leaks a little —
-            where performance, data movement, hardware, or the person using the
-            tool changes the answer.
-          </p>
-          <p>
-            Outside engineering, I draw, hike, box, golf, and go to classical
-            concerts.
-          </p>
-
-          <div class="about-links">
-            <a
-              href="https://www.linkedin.com/in/rainjiminwoo/"
-              target="_blank"
-              rel="noreferrer"
-              >LinkedIn ↗</a
-            >
-            <a
-              href="https://github.com/RainWoo1"
-              target="_blank"
-              rel="noreferrer"
-              >GitHub ↗</a
-            >
-            <a href="mailto:rain.woo@mail.utoronto.ca">Email ↗</a>
-          </div>
-        </div>
-      </section>
+      </div>
     </main>
-
-    <footer class="site-footer section-shell">
-      <span>JIMIN WOO</span>
-      <span
-        >made with code, diagrams, and too many tiny alignment decisions.</span
-      >
-      <a href="#top">back to top ↑</a>
-    </footer>
-
-    <script src="./js/interactions.js"></script>
-  </body>
+  </div>
+  <noscript><style>.note-scroll{overflow:visible}.note-pane{overflow:visible}.notes-window{height:auto}section[hidden]{display:block!important;margin-top:60px}body{display:block}.notes-window{margin:24px auto}</style></noscript>
+</body>
 </html>

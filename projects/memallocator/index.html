@@ -1,9 +1,39 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f3f0e8"><title>Dynamic Memory Allocator — Jimin Woo</title><meta name="description" content="A custom memory allocator in C exploring allocation speed, fragmentation, and memory utilization."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../css/site.css"><link rel="stylesheet" href="../../css/project.css"></head>
-<body class="project-page" data-project="memallocator"><a class="skip-link" href="#project-content">Skip to project</a><div class="reading-progress" aria-hidden="true"></div><header class="site-header"><a class="wordmark" href="../../index.html"><span class="wordmark-dot" aria-hidden="true"></span>JIMIN WOO</a><nav class="project-nav" aria-label="Primary"><a href="../../index.html#work">Work</a><a href="../../index.html#about">About</a><a href="mailto:rain.woo@mail.utoronto.ca">Say hello ↗</a></nav></header>
-<main class="section-shell"><a class="project-home-link" href="../../index.html#work">← All projects</a><header class="project-hero"><div><p class="project-category">Systems programming</p><h1>Dynamic Memory Allocator</h1><p class="project-deck">A custom memory allocator in C exploring allocation speed, fragmentation, and memory utilization.</p><div class="project-tags"><span>C</span><span>Trace benchmarking</span></div><div class="project-links"><a href="https://github.com/RainWoo1/memalloc" target="_blank" rel="noreferrer">Explore the code ↗</a></div></div><aside class="project-note" aria-label="Project snapshot"><span class="note-label">Inside this project</span><span class="note-star" aria-hidden="true">✳</span><p class="note-number">02 / 07</p><ul><li>Nine free lists</li><li>Splitting + coalescing</li><li>Trace benchmarks</li></ul><p class="project-status">Learning project</p></aside></header>
-<figure class="project-cover"><img src="../../asset/memallocator/per-chunk-size-allocator-2.png" alt="Dynamic Memory Allocator project preview"><figcaption>Dynamic Memory Allocator · Project image · Select image to enlarge</figcaption></figure>
-<div class="project-layout"><aside class="project-toc"><p>ON THIS PAGE</p><div><a href="#section-1"><span>01</span>Below the API</a><a href="#section-2"><span>02</span>Organizing the heap</a><a href="#section-3"><span>03</span>Implementation</a><a href="#section-4"><span>04</span>Coalescing and Fragmentation</a><a href="#section-5"><span>05</span>Optimizing `realloc`</a><a href="#section-6"><span>06</span>Small Allocation Experiment</a><a href="#section-7"><span>07</span>Testing and validation</a><a href="#section-8"><span>08</span>What I Learned</a></div></aside><article class="project-content" id="project-content"><!-- The Problem
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4f4f4"><title>Dynamic Memory Allocator — Jimin Woo</title><meta name="description" content="A custom memory allocator in C exploring allocation speed, fragmentation, and memory utilization."><script>try{const t=localStorage.getItem('portfolio-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script><link rel="stylesheet" href="../../css/notes.css"><link rel="stylesheet" href="../../css/project.css"><script src="../../js/theme.js" defer></script></head>
+<body class="project-page"><a class="skip-link" href="#project-content">Skip to project</a><div class="notes-window">
+<header class="toolbar">
+      <div class="window-controls" aria-hidden="true"><i></i><i></i><i></i></div>
+      <a class="window-title" href="../../index.html#overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Jimin Woo</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch color theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z"/></svg></button>
+    </header>
+<aside class="sidebar">
+      <p class="sidebar-label">Portfolio</p>
+      <nav class="note-nav" aria-label="Portfolio notes">
+        <a href="../../index.html#overview" data-note="overview">Overview</a>
+        <a href="../../index.html#experience" data-note="experience">Experience</a>
+        <a href="../../index.html#projects" data-note="projects" aria-current="page">Projects</a>
+        <a href="../../index.html#about" data-note="about">About</a>
+      </nav>
+      <nav class="external-links" aria-label="Elsewhere"><a href="https://github.com/RainWoo1" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/rainjiminwoo/" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a><a href="mailto:rain.woo@mail.utoronto.ca">Email <span aria-hidden="true">↗</span></a></nav>
+    </aside>
+<main class="note-pane"><div class="note-scroll"><div class="note-content">
+<p class="filename"><a href="../../index.html#projects">projects</a><span aria-hidden="true"> / </span>memallocator.md</p>
+<header class="project-hero"><p class="project-category">Systems programming</p><h1>Dynamic Memory Allocator</h1><p class="project-deck">A custom memory allocator in C exploring allocation speed, fragmentation, and memory utilization.</p><p class="project-tech">C · Trace benchmarking</p><p class="project-status">Learning project</p><a class="inline-link" href="https://github.com/RainWoo1/memalloc" target="_blank" rel="noreferrer">Source code</a></header>
+<figure class="project-cover allocator-preview" aria-label="Animated size-class allocation illustration">
+  <div class="allocator-topline"><span>Size-class allocation</span><span class="allocator-legend"><i></i> allocated <i class="free"></i> free</span></div>
+  <svg class="heap-diagram" viewBox="0 0 530 275" role="img" aria-labelledby="heap-title heap-description">
+    <title id="heap-title">Memory blocks grouped by size</title>
+    <desc id="heap-description">Three rows of 8, 16, and 24-byte chunks. Shaded blocks are allocated; outlined blocks are free. The animation illustrates allocating and freeing individual chunks.</desc>
+    <text class="heap-label" x="12" y="66">8-byte chunks</text><rect class="heap-cell is-allocated" data-cell="0-0" x="120" y="46" width="24" height="32" /><rect class="heap-cell is-allocated" data-cell="0-1" x="144" y="46" width="24" height="32" /><rect class="heap-cell" data-cell="0-2" x="168" y="46" width="24" height="32" /><rect class="heap-cell is-allocated" data-cell="0-3" x="192" y="46" width="24" height="32" /><rect class="heap-cell is-allocated" data-cell="0-4" x="216" y="46" width="24" height="32" /><rect class="heap-cell" data-cell="0-5" x="240" y="46" width="24" height="32" /><rect class="heap-cell" data-cell="0-6" x="264" y="46" width="24" height="32" /><rect class="heap-cell is-allocated" data-cell="0-7" x="288" y="46" width="24" height="32" /><rect class="heap-cell" data-cell="0-8" x="312" y="46" width="24" height="32" /><rect class="heap-cell is-allocated" data-cell="0-9" x="336" y="46" width="24" height="32" /><rect class="heap-cell is-allocated" data-cell="0-10" x="360" y="46" width="24" height="32" /><rect class="heap-cell" data-cell="0-11" x="384" y="46" width="24" height="32" /><rect class="heap-cell is-allocated" data-cell="0-12" x="408" y="46" width="24" height="32" /><rect class="heap-cell" data-cell="0-13" x="432" y="46" width="24" height="32" /><rect class="heap-cell" data-cell="0-14" x="456" y="46" width="24" height="32" /><rect class="heap-cell" data-cell="0-15" x="480" y="46" width="24" height="32" />
+    <text class="heap-label" x="12" y="140">16-byte chunks</text><rect class="heap-cell is-allocated" data-cell="1-0" x="120" y="120" width="48" height="32" /><rect class="heap-cell is-allocated" data-cell="1-1" x="168" y="120" width="48" height="32" /><rect class="heap-cell" data-cell="1-2" x="216" y="120" width="48" height="32" /><rect class="heap-cell is-allocated" data-cell="1-3" x="264" y="120" width="48" height="32" /><rect class="heap-cell" data-cell="1-4" x="312" y="120" width="48" height="32" /><rect class="heap-cell is-allocated" data-cell="1-5" x="360" y="120" width="48" height="32" /><rect class="heap-cell" data-cell="1-6" x="408" y="120" width="48" height="32" /><rect class="heap-cell" data-cell="1-7" x="456" y="120" width="48" height="32" />
+    <text class="heap-label" x="12" y="214">24-byte chunks</text><rect class="heap-cell is-allocated" data-cell="2-0" x="120" y="194" width="72" height="32" /><rect class="heap-cell" data-cell="2-1" x="192" y="194" width="72" height="32" /><rect class="heap-cell" data-cell="2-2" x="264" y="194" width="72" height="32" /><rect class="heap-cell is-allocated" data-cell="2-3" x="336" y="194" width="72" height="32" /><rect class="heap-cell is-allocated" data-cell="2-4" x="408" y="194" width="72" height="32" />
+  </svg>
+  <div class="allocator-controls"><p class="allocator-operation" id="allocator-operation" aria-live="off">Ready · blocks grouped by size</p><div><button id="allocator-pause" type="button" hidden>Pause</button><button id="allocator-next" type="button" hidden>Next step</button></div></div>
+  <figcaption>Illustration of size-class allocation.</figcaption>
+</figure>
+
+<details class="project-toc"><summary>On this page</summary><nav aria-label="Article sections"><a href="#section-1">Below the API</a><a href="#section-2">Organizing the heap</a><a href="#section-3">Implementation</a><a href="#section-4">Coalescing and Fragmentation</a><a href="#section-5">Optimizing `realloc`</a><a href="#section-6">Small Allocation Experiment</a><a href="#section-7">Testing and validation</a><a href="#section-8">What I Learned</a></nav></details>
+<article class="project-content" id="project-content" tabindex="-1"><!-- The Problem
 Design Overview
 Implementation
 Key Design Decisions
@@ -11,14 +41,14 @@ Testing & Validation
 Trade-offs / What I Learned -->
 
 
-<section class="project-section" id="section-1"><span class="section-index" aria-hidden="true">01</span><h2>Below the API</h2><p><code>malloc()</code> looks like a simple function call, but underneath it an allocator has to decide where to place memory, how to reuse freed blocks, and how to prevent the heap from becoming fragmented over time.</p>
+<section class="project-section" id="section-1"><h2>Below the API</h2><p><code>malloc()</code> looks like a simple function call, but underneath it an allocator has to decide where to place memory, how to reuse freed blocks, and how to prevent the heap from becoming fragmented over time.</p>
 <p>I wanted to understand those decisions beyond the API, so I implemented my own versions of <code>malloc</code>, <code>free</code>, and <code>realloc</code> and experimented with how different allocation policies affect memory utilization and performance.</p>
 </section>
-<section class="project-section" id="section-2"><span class="section-index" aria-hidden="true">02</span><h2>Organizing the heap</h2><p>The allocator manages the heap as a sequence of variable-sized blocks. Each block stores metadata describing its size and whether it is currently allocated.</p>
+<section class="project-section" id="section-2"><h2>Organizing the heap</h2><p>The allocator manages the heap as a sequence of variable-sized blocks. Each block stores metadata describing its size and whether it is currently allocated.</p>
 <p>Free blocks are organized into nine <strong>segregated free lists</strong> based on their size. Instead of scanning every unused block in the heap, an allocation request begins searching in the smallest size class that could satisfy it and only moves to larger classes when necessary.</p>
 <p>For example, a request that needs a roughly 100-byte block begins searching the <code>&lt;=128 B</code> class rather than examining unrelated multi-kilobyte blocks.</p>
 </section>
-<section class="project-section" id="section-3"><span class="section-index" aria-hidden="true">03</span><h2>Implementation</h2><p>Each normal heap block contains a header and footer storing its size and allocation state. Free blocks additionally use their payload space to store <code>next</code> and <code>previous</code> pointers, forming doubly linked free lists.</p>
+<section class="project-section" id="section-3"><h2>Implementation</h2><p>Each normal heap block contains a header and footer storing its size and allocation state. Free blocks additionally use their payload space to store <code>next</code> and <code>previous</code> pointers, forming doubly linked free lists.</p>
 <p>Blocks are kept 16-byte aligned, so requested sizes are rounded up to a multiple of 16 after accounting for allocator metadata. This keeps returned addresses suitably aligned while also making block traversal predictable.</p>
 <p>When <code>malloc</code> receives a request, the allocator:</p>
 <ol>
@@ -29,39 +59,47 @@ Trade-offs / What I Learned -->
 <li>Extends the heap if no existing block can satisfy the request.</li>
 </ol>
 <p>For example:</p>
-<div align="left">
-  <img src="../../asset/memallocator/malloc.jpeg" class="allocator-figure" alt="malloc">
-  <!-- <p>malloc</p> -->
-</div>
+<figure class="memory-example" data-memory-example="split">
+<div class="memory-example-heading"><span>Splitting a free block</span><button type="button" data-memory-replay hidden>Replay</button></div>
+<div class="memory-state"><p class="memory-label">Before</p><div class="memory-row"><span class="memory-block free" >256 B · free</span></div></div>
+<div class="memory-state memory-result"><p class="memory-label">After</p><div class="memory-row split-row"><span class="memory-block used" >128 B · allocated</span><span class="memory-block free" >128 B · free</span></div></div>
+<figcaption>Allocate a 128 B block and return the remaining 128 B to a free list. Sizes shown include block metadata.</figcaption>
+</figure>
 
 <p>The remaining free portion is inserted back into the appropriate size class instead of being wasted inside the allocated block.</p>
 </section>
-<section class="project-section" id="section-4"><span class="section-index" aria-hidden="true">04</span><h2>Coalescing and Fragmentation</h2><p>Repeated allocations and frees can leave the heap broken into many small pieces even when the total amount of free memory is large.</p>
+<section class="project-section" id="section-4"><h2>Coalescing and Fragmentation</h2><p>Repeated allocations and frees can leave the heap broken into many small pieces even when the total amount of free memory is large.</p>
 <p>To reduce this external fragmentation, <code>free</code> checks the physical blocks immediately before and after the released block. Adjacent free blocks are merged into a larger block before being returned to the free list.</p>
-<div align="left">
-  <img src="../../asset/memallocator/coalescing.jpeg" class="allocator-figure" alt="coalescing">
-</div>
+<figure class="memory-example" data-memory-example="merge">
+<div class="memory-example-heading"><span>Coalescing adjacent blocks</span><button type="button" data-memory-replay hidden>Replay</button></div>
+<div class="memory-state"><p class="memory-label">Before</p><div class="memory-row merge-row"><span class="memory-block free" >64 B · free</span><span class="memory-block free" >128 B · free</span></div></div>
+<div class="memory-state memory-result"><p class="memory-label">After</p><div class="memory-row"><span class="memory-block merged" >192 B · free</span></div></div>
+<figcaption>Two physically adjacent free blocks become one contiguous 192 B block.</figcaption>
+</figure>
 
 <p>The allocator handles all four neighboring states: both neighbors allocated, only the previous block free, only the next block free, or both neighbors free.</p>
 </section>
-<section class="project-section" id="section-5"><span class="section-index" aria-hidden="true">05</span><h2>Optimizing `realloc`</h2><p>A simple implementation of <code>realloc</code> can always allocate a new block, copy the old payload, and free the original block. That works, but repeatedly growing an object can cause unnecessary memory copies.</p>
+<section class="project-section" id="section-5"><h2>Optimizing `realloc`</h2><p>A simple implementation of <code>realloc</code> can always allocate a new block, copy the old payload, and free the original block. That works, but repeatedly growing an object can cause unnecessary memory copies.</p>
 <p>My allocator first tries to grow the existing block in place.</p>
 <p>If the block immediately after it is free, that memory can be absorbed into the current allocation. If the block reaches the end of the heap, the heap can be extended directly while preserving the same pointer.</p>
 <p>Only when the block cannot grow in place does the allocator fall back to:</p>
 <p>Allocate a replacement block, copy the payload, then release the original block.</p>
 <p>Relocated <code>realloc</code> blocks are placed at the high end of a free block, leaving the remainder before the new allocation. This changes which physical neighbors can be used for later growth; the benefit depends on the surrounding heap layout.</p>
 </section>
-<section class="project-section" id="section-6"><span class="section-index" aria-hidden="true">06</span><h2>Small Allocation Experiment</h2><p>Small allocations expose another allocator trade-off: metadata can become a significant fraction of the total memory usage.</p>
+<section class="project-section" id="section-6"><h2>Small Allocation Experiment</h2><p>Small allocations expose another allocator trade-off: metadata can become a significant fraction of the total memory usage.</p>
 <p>A normal minimum-sized block in this allocator is 32 bytes, so storing a 16-byte object individually can double its effective memory footprint.</p>
 <p>I experimented with a small-object path that packs fixed-size allocations into a shared block. It is enabled when the first allocation in a trace is tiny; traces starting with a larger allocation stay on the normal path:</p>
-<div align="left">
-  <img src="../../asset/memallocator/small_allocation_experiment.jpeg" class="allocator-figure" alt="Packed small allocations in a shared block">
-</div>
+<figure class="memory-example" data-memory-example="packed">
+<div class="memory-example-heading"><span>Sharing allocation metadata</span><button type="button" data-memory-replay hidden>Replay</button></div>
+<div class="memory-state"><p class="memory-label">Before</p><div class="normal-objects"><div class="normal-object"><span class="memory-block metadata" >H</span><span class="memory-block used" >16 B</span><span class="memory-block metadata" >F</span></div><div class="normal-object"><span class="memory-block metadata" >H</span><span class="memory-block used" >16 B</span><span class="memory-block metadata" >F</span></div><div class="normal-object"><span class="memory-block metadata" >H</span><span class="memory-block used" >16 B</span><span class="memory-block metadata" >F</span></div></div><p class="memory-detail">Separate blocks · header and footer per object</p></div>
+<div class="memory-state memory-result"><p class="memory-label">After</p><div class="memory-row packed-row"><span class="memory-block metadata" >H</span><span class="memory-block used" >16 B</span><span class="memory-block used" >16 B</span><span class="memory-block used" >16 B</span><span class="memory-block metadata" >F</span></div><p class="memory-detail">Packed slots · one shared header and footer</p></div>
+<figcaption>H = header; F = footer. Three 16 B payloads shown. Shared metadata reduces overhead; diagram is schematic.</figcaption>
+</figure>
 
 <p>The packed slots do not require their own header and footer, reducing metadata overhead for workloads containing many tiny objects.</p>
 <p>This optimization is workload-specific rather than a general replacement for the normal allocation path, but it helped me explore the trade-off between allocator simplicity and utilization.</p>
 </section>
-<section class="project-section" id="section-7"><span class="section-index" aria-hidden="true">07</span><h2>Testing and validation</h2><p>From <code>src</code>, <code>make</code> builds the benchmark and <code>./bench -v</code> reports each trace. <code>./bench -l</code> also measures libc allocation on those traces. Utilization is peak live payload divided by peak heap size; throughput is allocator operations per second. These are workload measurements, not a claim that this allocator outperforms a production allocator in general.</p>
+<section class="project-section" id="section-7"><h2>Testing and validation</h2><p>From <code>src</code>, <code>make</code> builds the benchmark and <code>./bench -v</code> reports each trace. <code>./bench -l</code> also measures libc allocation on those traces. Utilization is peak live payload divided by peak heap size; throughput is allocator operations per second. These are workload measurements, not a claim that this allocator outperforms a production allocator in general.</p>
 <p>I evaluated the allocator using the repository’s trace benchmark driver across traces containing:</p>
 <ul>
 <li>random allocation and free patterns</li>
@@ -73,8 +111,10 @@ Trade-offs / What I Learned -->
 <p>The driver exercises both allocator correctness and performance-related behavior such as memory utilization and allocation throughput.</p>
 <p>I also implemented a heap consistency checker that verifies allocator invariants such as matching headers and footers, correct size-class membership, valid free-list links, successful coalescing, and valid heap boundaries.</p>
 </section>
-<section class="project-section" id="section-8"><span class="section-index" aria-hidden="true">08</span><h2>What I Learned</h2><p>The interesting part of building an allocator was not implementing <code>malloc</code> itself, but seeing how small policy decisions change the behavior of the entire heap.</p>
+<section class="project-section" id="section-8"><h2>What I Learned</h2><p>The interesting part of building an allocator was not implementing <code>malloc</code> itself, but seeing how small policy decisions change the behavior of the entire heap.</p>
 <p>A more aggressive search policy can reduce fragmentation but increase allocation latency. Splitting blocks improves utilization but creates more free-list bookkeeping. Coalescing recovers large contiguous regions but adds work to <code>free</code>. Optimizing <code>realloc</code> can avoid expensive memory copies, but requires reasoning about the physical layout of neighboring blocks.</p>
 <p>Implementing these mechanisms made the behavior hidden behind <code>malloc</code>, <code>free</code>, and <code>realloc</code> much more concrete and gave me a better understanding of how system software trades CPU time, metadata overhead, locality, and fragmentation against one another.</p>
-</section></article></div>
-<nav class="project-end" aria-label="More projects"><a href="../autoronto/"><small>← PREVIOUS PROJECT</small><strong>aUToronto HMI</strong></a><a href="../forklift/"><small>NEXT PROJECT →</small><strong>Autonomous Forklift</strong></a></nav><footer class="project-footer"><span>Jimin Woo · Computer Engineering</span><a href="../../index.html#work">Back to work ↑</a><a href="mailto:rain.woo@mail.utoronto.ca">Get in touch ↗</a></footer></main><dialog class="image-dialog" aria-label="Enlarged project image"><button type="button">Close ×</button><img alt=""></dialog><script src="../../js/project-page.js" defer></script></body></html>
+</section></article>
+<nav class="project-end" aria-label="More projects"><a href="../autoronto/"><small>Previous project</small><span>aUToronto HMI</span></a><a href="../forklift/"><small>Next project</small><span>Warehouse Inspection Robot</span></a></nav>
+<footer class="project-footer"><a href="../../index.html#projects">All projects</a><a href="mailto:rain.woo@mail.utoronto.ca">Get in touch</a></footer>
+</div></div></main></div><dialog class="image-dialog" aria-label="Enlarged project image"><button type="button">Close</button><img alt=""></dialog><script src="../../js/project-page.js" defer></script><script src="../../js/allocator-preview.js" defer></script></body></html>

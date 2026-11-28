@@ -3,7 +3,7 @@ title: MediPath
 blurb: A desktop map for finding hospitals, inspecting traffic, and planning a route.
 category: Maps & routing
 status: Team project
-image: ../../asset/medipath.png
+image: ../../asset/medipath/medipath.png
 code: https://github.com/RainWoo1/MediPath
 tech:
   - C++

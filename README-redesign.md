@@ -34,3 +34,15 @@ Node 20 or later is required for the build. The published pages themselves do no
 - aUToronto keeps team attribution for the health monitor and Streamdeck software.
 
 These are prepared local changes. This bundle does not publish the site or push a GitHub commit.
+
+## Notes interface
+
+The homepage and all project pages share `css/notes.css` and `js/theme.js`. Project article styles live in `css/project.css`. Theme choice persists across pages; the initial theme follows the system setting. Homepage navigation uses URL fragments and supports older `#work` links.
+
+For frame-only changes without reparsing Markdown, preserve existing rendered article contents with:
+
+```bash
+node build-projects.mjs --reuse-content
+```
+
+Use `npm run build` after changing Markdown article contents.

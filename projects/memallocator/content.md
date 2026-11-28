@@ -1,7 +1,7 @@
 ---
 title: Dynamic Memory Allocator
 blurb: A custom memory allocator in C exploring allocation speed, fragmentation, and memory utilization.
-image: ../../asset/memallocator/per-chunk-size-allocator-2.png
+preview: allocator
 category: Systems programming
 status: Learning project
 code: https://github.com/RainWoo1/memalloc
@@ -48,10 +48,12 @@ When `malloc` receives a request, the allocator:
 
 For example:
 
-<div align="left">
-  <img src="../../asset/memallocator/malloc.jpeg" class="allocator-figure" alt="malloc">
-  <!-- <p>malloc</p> -->
-</div>
+<figure class="memory-example" data-memory-example="split">
+<div class="memory-example-heading"><span>Splitting a free block</span><button type="button" data-memory-replay hidden>Replay</button></div>
+<div class="memory-state"><p class="memory-label">Before</p><div class="memory-row"><span class="memory-block free" >256 B · free</span></div></div>
+<div class="memory-state memory-result"><p class="memory-label">After</p><div class="memory-row split-row"><span class="memory-block used" >128 B · allocated</span><span class="memory-block free" >128 B · free</span></div></div>
+<figcaption>Allocate a 128 B block and return the remaining 128 B to a free list. Sizes shown include block metadata.</figcaption>
+</figure>
 
 The remaining free portion is inserted back into the appropriate size class instead of being wasted inside the allocated block.
 
@@ -61,9 +63,12 @@ Repeated allocations and frees can leave the heap broken into many small pieces 
 
 To reduce this external fragmentation, `free` checks the physical blocks immediately before and after the released block. Adjacent free blocks are merged into a larger block before being returned to the free list.
 
-<div align="left">
-  <img src="../../asset/memallocator/coalescing.jpeg" class="allocator-figure" alt="coalescing">
-</div>
+<figure class="memory-example" data-memory-example="merge">
+<div class="memory-example-heading"><span>Coalescing adjacent blocks</span><button type="button" data-memory-replay hidden>Replay</button></div>
+<div class="memory-state"><p class="memory-label">Before</p><div class="memory-row merge-row"><span class="memory-block free" >64 B · free</span><span class="memory-block free" >128 B · free</span></div></div>
+<div class="memory-state memory-result"><p class="memory-label">After</p><div class="memory-row"><span class="memory-block merged" >192 B · free</span></div></div>
+<figcaption>Two physically adjacent free blocks become one contiguous 192 B block.</figcaption>
+</figure>
 
 The allocator handles all four neighboring states: both neighbors allocated, only the previous block free, only the next block free, or both neighbors free.
 
@@ -89,9 +94,12 @@ A normal minimum-sized block in this allocator is 32 bytes, so storing a 16-byte
 
 I experimented with a small-object path that packs fixed-size allocations into a shared block. It is enabled when the first allocation in a trace is tiny; traces starting with a larger allocation stay on the normal path:
 
-<div align="left">
-  <img src="../../asset/memallocator/small_allocation_experiment.jpeg" class="allocator-figure" alt="Packed small allocations in a shared block">
-</div>
+<figure class="memory-example" data-memory-example="packed">
+<div class="memory-example-heading"><span>Sharing allocation metadata</span><button type="button" data-memory-replay hidden>Replay</button></div>
+<div class="memory-state"><p class="memory-label">Before</p><div class="normal-objects"><div class="normal-object"><span class="memory-block metadata" >H</span><span class="memory-block used" >16 B</span><span class="memory-block metadata" >F</span></div><div class="normal-object"><span class="memory-block metadata" >H</span><span class="memory-block used" >16 B</span><span class="memory-block metadata" >F</span></div><div class="normal-object"><span class="memory-block metadata" >H</span><span class="memory-block used" >16 B</span><span class="memory-block metadata" >F</span></div></div><p class="memory-detail">Separate blocks · header and footer per object</p></div>
+<div class="memory-state memory-result"><p class="memory-label">After</p><div class="memory-row packed-row"><span class="memory-block metadata" >H</span><span class="memory-block used" >16 B</span><span class="memory-block used" >16 B</span><span class="memory-block used" >16 B</span><span class="memory-block metadata" >F</span></div><p class="memory-detail">Packed slots · one shared header and footer</p></div>
+<figcaption>H = header; F = footer. Three 16 B payloads shown. Shared metadata reduces overhead; diagram is schematic.</figcaption>
+</figure>
 
 The packed slots do not require their own header and footer, reducing metadata overhead for workloads containing many tiny objects.
 
